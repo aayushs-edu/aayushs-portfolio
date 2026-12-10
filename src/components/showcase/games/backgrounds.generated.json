@@ -10,5 +10,35 @@
     "width": 768,
     "height": 360,
     "pixel": 4
+  },
+  "nebula": {
+    "src": "/showcase/games/bg-nebula.d42e3eb0.webp",
+    "width": 768,
+    "height": 360,
+    "pixel": 4
+  },
+  "ringed": {
+    "src": "/showcase/games/bg-ringed.b7452bb1.webp",
+    "width": 768,
+    "height": 360,
+    "pixel": 4
+  },
+  "asteroids": {
+    "src": "/showcase/games/bg-asteroids.fc396964.webp",
+    "width": 768,
+    "height": 360,
+    "pixel": 4
+  },
+  "milkyway": {
+    "src": "/showcase/games/bg-milkyway.04845221.webp",
+    "width": 768,
+    "height": 360,
+    "pixel": 4
+  },
+  "craters": {
+    "src": "/showcase/games/bg-craters.c87fe80d.webp",
+    "width": 768,
+    "height": 360,
+    "pixel": 4
   }
 }

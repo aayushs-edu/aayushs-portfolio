@@ -1,4 +1,4 @@
-/* Games, all pixel art: a heading, then the handheld, over a sunlit Earth horizon. */
+/* Games, all pixel art: a heading, then the handheld, over a nebula in deep space. */
 
 .section {
   position: relative;
@@ -9,7 +9,7 @@
   overflow: clip;
 }
 
-/* The background (a night forest from above): one small image, scaled up with hard edges, scrolling with the page. A plain
+/* The background (a nebula): one small image, scaled up with hard edges, scrolling with the page. A plain
    background on purpose: no canvas, no sticky, nothing the GPU has to keep as a layer, so the
    content over it is painted with the page (a canvas here made the browser lift the whole section
    into layers, and fast scrolls showed it half painted). Faded in and out at the section's ends
@@ -46,6 +46,14 @@
 .section > :not(:first-child) {
   position: relative;
   z-index: 1;
+}
+
+/* The sky's events go over everything (they keep to the open sky): under the content, their
+   animation would make the browser lift the content into GPU layers. */
+.section > .sky {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
 }
 
 

@@ -1,0 +1,169 @@
+/* The sky's events, in the background's own pixels (4 CSS px): one sprite, drawn with box-shadows,
+   shown only while an event plays. Its place and travel come in as --x, --y, --dx and --dy. The
+   art is pixels; the motion is smooth, as everywhere in Games. */
+
+.sky {
+  pointer-events: none;
+}
+
+.sprite {
+  display: none;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 4px;
+  height: 4px;
+}
+
+.sprite[data-event] {
+  display: block;
+}
+
+/* A shooting star: a bright head and a trail fading behind it, two pixels across for one up. */
+.sprite[data-event="meteor"] {
+  background: #d3d8e4;
+  box-shadow:
+    4px 0 rgb(200 207 222 / 0.72),
+    8px -4px rgb(190 198 216 / 0.6),
+    12px -4px rgb(180 189 210 / 0.48),
+    16px -8px rgb(170 180 204 / 0.38),
+    20px -8px rgb(160 171 198 / 0.28),
+    24px -12px rgb(150 162 192 / 0.2),
+    28px -12px rgb(140 153 186 / 0.13),
+    32px -16px rgb(130 144 180 / 0.08);
+  animation: meteor 0.9s ease-in;
+}
+
+@keyframes meteor {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12%,
+  70% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+/* A star flaring: a cross that swells and fades. */
+.sprite[data-event="twinkle"] {
+  background: #e2e5ee;
+  box-shadow:
+    4px 0 rgb(200 207 226 / 0.5),
+    -4px 0 rgb(200 207 226 / 0.5),
+    0 4px rgb(200 207 226 / 0.5),
+    0 -4px rgb(200 207 226 / 0.5),
+    8px 0 rgb(170 180 206 / 0.18),
+    -8px 0 rgb(170 180 206 / 0.18),
+    0 8px rgb(170 180 206 / 0.18),
+    0 -8px rgb(170 180 206 / 0.18);
+  animation: twinkle 2s ease-in-out;
+}
+
+@keyframes twinkle {
+  from,
+  to {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.85;
+  }
+}
+
+/* A satellite: a dim dot drifting across, its light blinking. */
+.sprite[data-event="satellite"] {
+  background: #7d8396;
+  animation: satellite 24s linear;
+}
+
+.sprite[data-event="satellite"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e6e9f1;
+  animation: blink 1.8s steps(1) infinite;
+}
+
+@keyframes satellite {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  6%,
+  94% {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0;
+  }
+}
+
+/* A small impact on the moon: a flash, then a ring of dust spreading and settling. */
+.sprite[data-event="impact"] {
+  animation: impact 1.6s ease-out;
+}
+
+@keyframes impact {
+  from {
+    background: #e8e6df;
+    box-shadow:
+      4px 0 rgb(200 202 210 / 0),
+      -4px 0 rgb(200 202 210 / 0),
+      0 4px rgb(200 202 210 / 0),
+      0 -4px rgb(200 202 210 / 0),
+      4px 4px rgb(200 202 210 / 0),
+      -4px 4px rgb(200 202 210 / 0),
+      4px -4px rgb(200 202 210 / 0),
+      -4px -4px rgb(200 202 210 / 0);
+  }
+  15% {
+    background: #a9abb4;
+    box-shadow:
+      4px 0 rgb(200 202 210 / 0.6),
+      -4px 0 rgb(200 202 210 / 0.6),
+      0 4px rgb(200 202 210 / 0.6),
+      0 -4px rgb(200 202 210 / 0.6),
+      4px 4px rgb(200 202 210 / 0.3),
+      -4px 4px rgb(200 202 210 / 0.3),
+      4px -4px rgb(200 202 210 / 0.3),
+      -4px -4px rgb(200 202 210 / 0.3);
+  }
+  50% {
+    background: rgb(120 123 134 / 0.4);
+    box-shadow:
+      8px 0 rgb(170 173 184 / 0.35),
+      -8px 0 rgb(170 173 184 / 0.35),
+      0 8px rgb(170 173 184 / 0.35),
+      0 -8px rgb(170 173 184 / 0.35),
+      8px 4px rgb(170 173 184 / 0.2),
+      -8px 4px rgb(170 173 184 / 0.2),
+      4px -8px rgb(170 173 184 / 0.2),
+      -4px -8px rgb(170 173 184 / 0.2);
+  }
+  to {
+    background: rgb(120 123 134 / 0);
+    box-shadow:
+      12px 0 rgb(150 153 164 / 0),
+      -12px 0 rgb(150 153 164 / 0),
+      0 12px rgb(150 153 164 / 0),
+      0 -12px rgb(150 153 164 / 0),
+      8px 8px rgb(150 153 164 / 0),
+      -8px 8px rgb(150 153 164 / 0),
+      8px -8px rgb(150 153 164 / 0),
+      -8px -8px rgb(150 153 164 / 0);
+  }
+}
