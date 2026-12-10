@@ -191,8 +191,8 @@ const PROJECTS: Record<string, Extra> = {
   "reign-or-ruin": {
     group: "games",
     story: [
-      "Rule over your village in this power management game, but these aren't ordinary villagers: they are AI-powered, understand what happens around them, and can act on it, even rebellion.",
-      "Hoard too much power and you might get overthrown; keeping villagers happy is expensive, and harming them by accident has dire consequences.",
+      "Rule your village in this power management game, but the villagers are AI-powered: they understand what happens around them and act on it, even rebel.",
+      "Hoard too much power and they'll overthrow you; keeping them happy is expensive, and hurting them by accident has dire consequences.",
       "Player2 AI NPC Jam: $50 reward and a special mention.",
     ],
     links: [itch("reign-or-ruin")],

@@ -19,8 +19,9 @@ const between = ([a, b]: [number, number]) => (a + Math.random() * (b - a)) * 10
 function openSky(section: HTMLElement, zone: HTMLElement) {
   const s = section.getBoundingClientRect();
   const z = zone.getBoundingClientRect();
-  const box = { left: z.left - s.left + 16, right: z.right - s.left - 16, top: z.top - s.top + 12, bottom: z.bottom - s.top - 12 };
-  return box.right - box.left > 160 && box.bottom - box.top > 48 ? box : null;
+  const box = { left: z.left - s.left + 16, right: z.right - s.left - 16, top: z.top - s.top + 8, bottom: z.bottom - s.top - 8 };
+  // A star's flare (the smallest event) needs about 20px.
+  return box.right - box.left > 160 && box.bottom - box.top >= 20 ? box : null;
 }
 
 /**
