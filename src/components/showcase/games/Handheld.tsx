@@ -20,8 +20,8 @@ const SPRAWL = [
 interface HandheldProps {
   /** The section's heading, set at the top of the left column, over the cartridges. */
   head: ReactNode;
-  /** The open sky left between the heading and the cartridges (the sky events keep to it). */
-  sky: RefObject<HTMLDivElement | null>;
+  /** The left column (the sky events find the open sky round the heading and over the cartridges in it). */
+  lead: RefObject<HTMLDivElement | null>;
   games: Game[];
   selected: number;
   onSelect: (i: number) => void;
@@ -44,7 +44,7 @@ interface HandheldProps {
  * cartridges, spilled out loose, are on the left and the game's words (its
  * manual) on the right.
  */
-export default function Handheld({ head, sky, games, selected, onSelect, playing, onPlay, onStop }: HandheldProps) {
+export default function Handheld({ head, lead, games, selected, onSelect, playing, onPlay, onStop }: HandheldProps) {
   const { shown, phase } = useSwap(selected, 420, 1000);
   const game = games[shown];
 
@@ -59,9 +59,9 @@ export default function Handheld({ head, sky, games, selected, onSelect, playing
   return (
     <div className={css.layout} style={{ "--accent": game.accent } as CSSProperties}>
       <div className={css.top}>
-        <div className={css.lead}>
+        <div ref={lead} className={css.lead}>
           {head}
-          <div ref={sky} className={css.sky} aria-hidden="true" />
+          <div className={css.sky} aria-hidden="true" />
           <div className={css.carts} role="group" aria-label="Games">
           {games.map((g, i) => (
             <button

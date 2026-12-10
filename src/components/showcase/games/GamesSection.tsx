@@ -36,7 +36,7 @@ export default function GamesSection() {
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
   const map = scenes[BACKGROUND];
-  const skyRef = useRef<HTMLDivElement | null>(null);
+  const leadRef = useRef<HTMLDivElement | null>(null);
 
   return (
     <section id="games" className={css.section} aria-labelledby="games-title" style={{ "--accent": GAMES[selected].accent } as React.CSSProperties}>
@@ -48,7 +48,7 @@ export default function GamesSection() {
             <p className={css.pitch}>Games I made for game jams, playable right here</p>
           </div>
         }
-        sky={skyRef}
+        lead={leadRef}
         games={GAMES}
         selected={selected}
         onSelect={(i) => {
@@ -61,7 +61,7 @@ export default function GamesSection() {
         onPlay={() => setPlaying(true)}
         onStop={() => setPlaying(false)}
       />
-      <SkyEvents className={css.sky} events={SKY[BACKGROUND]} zone={skyRef} />
+      <SkyEvents className={css.sky} events={SKY[BACKGROUND]} lead={leadRef} />
     </section>
   );
 }

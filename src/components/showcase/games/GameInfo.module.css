@@ -26,26 +26,26 @@
   font-size: clamp(28px, 2.8vw, 40px);
   line-height: 1;
   color: #ece4d4;
-  /* The section title's block shadow, two steps of it. */
-  padding: 0 calc(var(--p) * 2) calc(var(--p) * 2) 0;
+  /* The section title's block shadow, two steps of it (drawn past the line box; nothing sits under it). */
   text-shadow:
     var(--p) var(--p) 0 var(--shade),
     calc(var(--p) * 2) calc(var(--p) * 2) 0 var(--deep);
 }
 
+/* Clear of the title's shadow (two pixels under it). */
 .tagline {
-  margin: calc(var(--p) * 3) 0 0;
+  margin: calc(var(--p) * 4) 0 0;
   font-family: var(--font-pixel), monospace;
   font-size: 20px;
-  line-height: 1.4;
+  line-height: 1.25;
   color: rgb(236 228 212 / 0.88);
 }
 
 .story {
-  margin: calc(var(--p) * 4) 0 0;
+  margin: calc(var(--p) * 3) 0 0;
   max-width: 68ch;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.5;
   /* A hard pixel of shadow keeps it readable where the lit horizon runs behind. */
   text-shadow: 1px 1px 0 rgb(0 0 0 / 0.85);
 }
@@ -54,7 +54,7 @@
   display: grid;
   grid-template-columns: max-content 1fr;
   column-gap: calc(var(--p) * 6);
-  margin: calc(var(--p) * 6) 0 0;
+  margin: calc(var(--p) * 4) 0 0;
 }
 
 /* A row of the booklet's table: the label, the value, a hairline between rows. */
@@ -63,7 +63,7 @@
   grid-template-columns: subgrid;
   grid-column: 1 / -1;
   align-items: baseline;
-  padding: calc(var(--p) * 2) 0;
+  padding: calc(var(--p) * 1.5) 0;
   border-top: 1px solid rgb(236 228 212 / 0.14);
 }
 

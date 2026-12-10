@@ -49,28 +49,67 @@
   }
 }
 
-/* A star flaring: a cross that swells and fades. */
+/* A star flaring, in the nebula's own pixels and colours: a pale core that blooms from a dot into a
+   cross with violet arms (the clouds' hue) and a glint at its corners, then shrinks back. The frames
+   change on the pixel grid (as a sprite's do); the fade between them is smooth. */
 .sprite[data-event="twinkle"] {
-  background: #e2e5ee;
-  box-shadow:
-    4px 0 rgb(200 207 226 / 0.5),
-    -4px 0 rgb(200 207 226 / 0.5),
-    0 4px rgb(200 207 226 / 0.5),
-    0 -4px rgb(200 207 226 / 0.5),
-    8px 0 rgb(170 180 206 / 0.18),
-    -8px 0 rgb(170 180 206 / 0.18),
-    0 8px rgb(170 180 206 / 0.18),
-    0 -8px rgb(170 180 206 / 0.18);
-  animation: twinkle 2s ease-in-out;
+  background: #f1f2f9;
+  animation:
+    flare 2.6s steps(1, end),
+    flare-fade 2.6s ease-in-out;
 }
 
-@keyframes twinkle {
+@keyframes flare {
+  0%,
+  78%,
+  100% {
+    box-shadow:
+      4px 0 #4c4590,
+      -4px 0 #4c4590,
+      0 4px #4c4590,
+      0 -4px #4c4590;
+  }
+  12%,
+  62% {
+    box-shadow:
+      4px 0 #b9bfe4,
+      -4px 0 #b9bfe4,
+      0 4px #b9bfe4,
+      0 -4px #b9bfe4,
+      8px 0 #6d61b8,
+      -8px 0 #6d61b8,
+      0 8px #6d61b8,
+      0 -8px #6d61b8;
+  }
+  24% {
+    box-shadow:
+      4px 0 #dde0f3,
+      -4px 0 #dde0f3,
+      0 4px #dde0f3,
+      0 -4px #dde0f3,
+      8px 0 #998ee2,
+      -8px 0 #998ee2,
+      0 8px #998ee2,
+      0 -8px #998ee2,
+      12px 0 #55499e,
+      -12px 0 #55499e,
+      0 12px #55499e,
+      0 -12px #55499e,
+      4px 4px #6c74b2,
+      -4px 4px #6c74b2,
+      4px -4px #6c74b2,
+      -4px -4px #6c74b2;
+  }
+}
+
+@keyframes flare-fade {
   from,
   to {
     opacity: 0;
   }
-  45% {
-    opacity: 0.85;
+  10%,
+  80% {
+    opacity: 1;
   }
 }
 
