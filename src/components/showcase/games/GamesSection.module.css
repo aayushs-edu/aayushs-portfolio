@@ -4,8 +4,9 @@
   /* One pixel of everything drawn here (the handheld, the cartridges, the title's shadow, the
      buttons): every edge, stair, outline and shadow is whole pixels of it. */
   --p: 4px;
-  /* The one frame the heading and the handheld share, so they start and end on the same edges. */
-  --frame: min(100% - 48px, 1240px);
+  /* The one frame the heading and the handheld share, so they start and end on the same edges: the
+     page's content width, where every section's heading sits (1200px less 24px each side). */
+  --frame: min(100% - 48px, 1152px);
   /* The block shadow under pixel titles: the cream in shade, then dark. */
   --shade: color-mix(in oklab, #ece4d4 40%, #0d0d0d);
   --deep: color-mix(in oklab, #ece4d4 14%, #000);
@@ -95,7 +96,6 @@
 @media (max-width: 860px) {
   .section {
     --p: 3px;
-    --frame: min(100% - 24px, 1240px);
   }
 
 }
