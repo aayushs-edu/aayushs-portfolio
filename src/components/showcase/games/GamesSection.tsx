@@ -13,18 +13,15 @@ type Scene = keyof typeof scenes;
 /** The background: `nebula` (dust clouds in deep space), or one kept to switch to: the other space scenes, `canopy` (a night forest from above) or `pines` (rows of pines at night). */
 const BACKGROUND: Scene = "nebula";
 
-/**
- * What goes with each background: the title's colour (its block shadow, taken from the scene) and
- * what happens in its sky now and then (SkyEvents).
- */
-const SCENE: Record<Scene, { glow: string; sky: SkyEvent[] }> = {
-  canopy: { glow: "#59b47d", sky: [] },
-  pines: { glow: "#6a98b9", sky: [] },
-  nebula: { glow: "#7257a4", sky: ["twinkle"] },
-  ringed: { glow: "#c09e6f", sky: ["satellite"] },
-  asteroids: { glow: "#819bb7", sky: ["meteor"] },
-  milkyway: { glow: "#7890d0", sky: ["meteor", "twinkle"] },
-  craters: { glow: "#9da5b0", sky: ["impact"] },
+/** What happens in each background's sky now and then (SkyEvents). */
+const SKY: Record<Scene, SkyEvent[]> = {
+  canopy: [],
+  pines: [],
+  nebula: ["twinkle"],
+  ringed: ["satellite"],
+  asteroids: ["meteor"],
+  milkyway: ["meteor", "twinkle"],
+  craters: ["impact"],
 };
 
 /**
@@ -42,7 +39,7 @@ export default function GamesSection() {
   const headRef = useRef<HTMLDivElement | null>(null);
 
   return (
-    <section id="games" className={css.section} aria-labelledby="games-title" style={{ "--accent": GAMES[selected].accent, "--title-glow": SCENE[BACKGROUND].glow } as React.CSSProperties}>
+    <section id="games" className={css.section} aria-labelledby="games-title" style={{ "--accent": GAMES[selected].accent } as React.CSSProperties}>
       <div className={css.map} style={{ "--map": `url(${map.src})`, "--map-w": `${map.width * map.pixel}px`, "--map-h": `${map.height * map.pixel}px` } as React.CSSProperties} aria-hidden="true" />
       <div ref={headRef} className={css.head}>
         <PixelTitle id="games-title" className={css.title} text="Games" />
@@ -63,7 +60,7 @@ export default function GamesSection() {
         onPlay={() => setPlaying(true)}
         onStop={() => setPlaying(false)}
       />
-      <SkyEvents className={css.sky} events={SCENE[BACKGROUND].sky} head={headRef} />
+      <SkyEvents className={css.sky} events={SKY[BACKGROUND]} head={headRef} />
     </section>
   );
 }

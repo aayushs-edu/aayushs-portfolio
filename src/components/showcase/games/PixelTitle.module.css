@@ -1,14 +1,12 @@
 /* Pixel letters on a stepped block shadow: cream faces, then two hard steps
-   down and right in the background's colour (--title-glow, set by the section
-   for its scene: a deep violet for the nebula; the same for every game),
-   then a dark one. Every offset is a whole pixel of the
+   down and right in the cream in shade, then a dark one, so they stand out
+   like blocks without a colour under them (the same for every game). Every offset is a whole pixel of the
    title's grid (--px). */
 
 .title {
   --px: clamp(4px, 0.55vw, 6px);
-  --glow: var(--title-glow, #59b47d);
-  --shade: color-mix(in oklab, var(--glow) 70%, #000);
-  --deep: color-mix(in oklab, var(--glow) 28%, #000);
+  --shade: color-mix(in oklab, #ece4d4 40%, #0d0d0d);
+  --deep: color-mix(in oklab, #ece4d4 14%, #000);
   font-family: var(--font-pixel), monospace;
   font-weight: 700;
   /* Room for the block shadow. */
