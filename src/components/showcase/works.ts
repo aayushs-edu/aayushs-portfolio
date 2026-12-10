@@ -372,8 +372,8 @@ const SKYBALL: Work = {
   year: "2026",
   line: "Unity · C# · WebGL",
   story: [
-    "Keep the ball up the longest in this arcade, physics-based keep-up game in the sky. Juggle the ball with precise mouse movements, defend it from enemies, and score goals.",
-    "Tricks earn combos and multipliers, but scoring shoots the ball up and away, so don't let it escape your control. Earn your spot on the global leaderboard.",
+    "An arcade keep-up game in the sky: juggle the ball with the mouse, fend off enemies and score goals.",
+    "Tricks build combos, but every goal sends the ball flying. Keep it up and climb the global leaderboard.",
     "Made for ScoreJam #37; still in development.",
   ],
   links: [itch("skyball")],

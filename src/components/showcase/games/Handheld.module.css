@@ -236,7 +236,7 @@
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: calc(var(--p) * 12);
-  margin-bottom: calc(var(--p) * 10);
+  margin-bottom: calc(var(--p) * 6);
 }
 
 .lead {
