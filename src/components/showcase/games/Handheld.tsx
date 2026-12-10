@@ -8,6 +8,15 @@ import css from "./Handheld.module.css";
 import PixelArt from "./PixelArt";
 import { useSwap } from "./useSwap";
 
+/** How the cartridges lie, spilled out loose: each one's tilt (deg), drop (in --p) and place in the pile. */
+const SPRAWL = [
+  { tilt: -7, drop: 4, z: 2 },
+  { tilt: 5, drop: 0, z: 1 },
+  { tilt: -2, drop: 6, z: 3 },
+  { tilt: 8, drop: 1, z: 1 },
+  { tilt: -5, drop: 5, z: 2 },
+];
+
 interface HandheldProps {
   /** The section's heading, set at the top of the left column, over the cartridges. */
   head: ReactNode;
@@ -32,7 +41,8 @@ interface HandheldProps {
  * d-pad's left and right, and SELECT switch games; A and START play; B stops.
  * A switch pops the cartridge out and drops the next one in, and the screen
  * boots with the game's title. Over it, the section's heading and the
- * cartridges stand on the left and the game's words (its manual) on the right.
+ * cartridges, spilled out loose, are on the left and the game's words (its
+ * manual) on the right.
  */
 export default function Handheld({ head, sky, games, selected, onSelect, playing, onPlay, onStop }: HandheldProps) {
   const { shown, phase } = useSwap(selected, 420, 1000);
@@ -61,7 +71,7 @@ export default function Handheld({ head, sky, games, selected, onSelect, playing
               aria-pressed={i === selected}
               aria-label={g.work.title}
               onClick={() => onSelect(i)}
-              style={{ "--accent": g.accent } as CSSProperties}
+              style={{ "--accent": g.accent, "--tilt": `${SPRAWL[i % SPRAWL.length].tilt}deg`, "--drop": SPRAWL[i % SPRAWL.length].drop, "--z": SPRAWL[i % SPRAWL.length].z } as CSSProperties}
             >
               <Cartridge src={g.work.media.image} title={g.work.title} />
             </button>
