@@ -58,10 +58,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${kalam.variable} ${poppins.variable} ${pixelify.variable} ${silkscreen.variable} antialiased dark`}
-      >
+    // The font variables go on <html>: Tailwind's base sets the page's font there (from --font-sans),
+    // and on <body> they weren't defined yet, so the whole site fell back to the system sans.
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${kalam.variable} ${poppins.variable} ${pixelify.variable} ${silkscreen.variable} dark`}>
+      <body className="antialiased dark">
         {children}
         <Analytics />
         <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} />

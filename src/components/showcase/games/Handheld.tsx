@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties } from "react";
+import { type CSSProperties, type ReactNode, type RefObject } from "react";
 import GameInfo from "./GameInfo";
 import GameScreen from "./GameScreen";
 import { screenAspect, type Game } from "./games";
@@ -9,6 +9,10 @@ import PixelArt from "./PixelArt";
 import { useSwap } from "./useSwap";
 
 interface HandheldProps {
+  /** The section's heading, set at the top of the left column, over the cartridges. */
+  head: ReactNode;
+  /** The open sky left between the heading and the cartridges (the sky events keep to it). */
+  sky: RefObject<HTMLDivElement | null>;
   games: Game[];
   selected: number;
   onSelect: (i: number) => void;
@@ -23,16 +27,16 @@ interface HandheldProps {
  * it, to the left. It's pixel art, like the whole section: stepped corners,
  * flat colours in hard bands, a pixel outline, pixel-font labels, the covers
  * in pixels; only the game itself is drawn smooth. Its shell is the same charcoal for every game, and its screen takes
- * the game's own shape at a fixed height. Its controls work: L and R, the
+ * the game's own shape at a fixed height. Everything drawn is on the
+ * section's one pixel grid (--p). Its controls work: L and R, the
  * d-pad's left and right, and SELECT switch games; A and START play; B stops.
  * A switch pops the cartridge out and drops the next one in, and the screen
- * boots with the game's title. Over it, the cartridges fan out on the left
- * and the game's words (its manual) sit on the right.
+ * boots with the game's title. Over it, the section's heading and the
+ * cartridges stand on the left and the game's words (its manual) on the right.
  */
-export default function Handheld({ games, selected, onSelect, playing, onPlay, onStop }: HandheldProps) {
+export default function Handheld({ head, sky, games, selected, onSelect, playing, onPlay, onStop }: HandheldProps) {
   const { shown, phase } = useSwap(selected, 420, 1000);
   const game = games[shown];
-  const mid = (games.length - 1) / 2;
 
   const prompt = (
     <button type="button" className={css.prompt} onClick={onPlay}>
@@ -45,7 +49,10 @@ export default function Handheld({ games, selected, onSelect, playing, onPlay, o
   return (
     <div className={css.layout} style={{ "--accent": game.accent } as CSSProperties}>
       <div className={css.top}>
-        <div className={css.carts} role="group" aria-label="Games">
+        <div className={css.lead}>
+          {head}
+          <div ref={sky} className={css.sky} aria-hidden="true" />
+          <div className={css.carts} role="group" aria-label="Games">
           {games.map((g, i) => (
             <button
               key={g.slug}
@@ -54,11 +61,12 @@ export default function Handheld({ games, selected, onSelect, playing, onPlay, o
               aria-pressed={i === selected}
               aria-label={g.work.title}
               onClick={() => onSelect(i)}
-              style={{ "--accent": g.accent, "--tilt": `${(i - mid) * 7}deg`, "--drop": `${Math.abs(i - mid) * 9}px` } as CSSProperties}
+              style={{ "--accent": g.accent } as CSSProperties}
             >
               <Cartridge src={g.work.media.image} title={g.work.title} />
             </button>
           ))}
+          </div>
         </div>
         {/* Every game's words in one cell, the shown one visible: the row is always the tallest's height. */}
         <div className={css.manual}>
@@ -113,7 +121,7 @@ export default function Handheld({ games, selected, onSelect, playing, onPlay, o
                 Power
               </span>
               <span className={css.brand}>
-                AS <span>Pocket</span>
+                <b>AS</b> Pocket
               </span>
             </div>
           </div>
@@ -145,12 +153,12 @@ export default function Handheld({ games, selected, onSelect, playing, onPlay, o
   );
 }
 
-/** A cartridge: a notched shell, the cover art on its label in pixels, grip ridges at the foot. */
+/** A cartridge: a notched shell, the cover art on its label in pixels (one to a --p), grip ridges at the foot. */
 function Cartridge({ src, title }: { src: string; title: string }) {
   return (
     <span className={css.shell}>
       <span className={css.label}>
-        <PixelArt src={src} cols={46} rows={37} className={css.labelArt} />
+        <PixelArt src={src} cols={24} rows={18} className={css.labelArt} />
         <span className={css.labelTitle}>{title}</span>
       </span>
       <span className={css.ridges} aria-hidden="true" />

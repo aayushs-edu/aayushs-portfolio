@@ -11,24 +11,16 @@ const GAP: [number, number] = [6, 13];
 const FIRST: [number, number] = [1.5, 3.5];
 const between = ([a, b]: [number, number]) => (a + Math.random() * (b - a)) * 1000;
 
-/** The right edge of an element's text (not its box: the title and its line are full-width blocks). */
-function textRight(el: Element | null) {
-  if (!el) return 0;
-  const range = document.createRange();
-  range.selectNodeContents(el);
-  return range.getBoundingClientRect().right;
-}
-
 /**
- * The open sky the events stay in, in the section's own px: right of the title and its line, above
- * the handheld. They're drawn over the content (see below), so they mustn't cross it.
+ * The open sky the events stay in, in the section's own px: the empty element the layout leaves for
+ * it (between the title's line and the cartridges), less a margin. They're drawn over the content
+ * (see below), so they mustn't cross it. None if it's too small (on phones it has no height).
  */
-function openSky(section: HTMLElement, head: HTMLElement) {
+function openSky(section: HTMLElement, zone: HTMLElement) {
   const s = section.getBoundingClientRect();
-  const floor = head.nextElementSibling?.getBoundingClientRect().top ?? s.top + 300;
-  const left = Math.max(s.width / 2 - 80, Math.max(textRight(head.querySelector("h2")), textRight(head.querySelector("p"))) - s.left + 40);
-  const box = { left, right: s.width - 24, top: 28, bottom: floor - s.top - 24 };
-  return box.right - box.left > 160 && box.bottom - box.top > 90 ? box : null;
+  const z = zone.getBoundingClientRect();
+  const box = { left: z.left - s.left + 16, right: z.right - s.left - 16, top: z.top - s.top + 12, bottom: z.bottom - s.top - 12 };
+  return box.right - box.left > 160 && box.bottom - box.top > 48 ? box : null;
 }
 
 /**
@@ -39,7 +31,7 @@ function openSky(section: HTMLElement, head: HTMLElement) {
  * there's no layer at all. Only while the section is on screen and the tab is shown; none with
  * reduced motion.
  */
-export default function SkyEvents({ events, head, className }: { events: SkyEvent[]; head: React.RefObject<HTMLElement | null>; className: string }) {
+export default function SkyEvents({ events, zone, className }: { events: SkyEvent[]; zone: React.RefObject<HTMLElement | null>; className: string }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const spriteRef = useRef<HTMLSpanElement | null>(null);
   const key = events.join(" ");
@@ -49,7 +41,7 @@ export default function SkyEvents({ events, head, className }: { events: SkyEven
     const sprite = spriteRef.current;
     const section = root?.parentElement;
     const kinds = key ? (key.split(" ") as SkyEvent[]) : [];
-    if (!root || !sprite || !section || !head.current || !kinds.length) return;
+    if (!root || !sprite || !section || !zone.current || !kinds.length) return;
     const el = sprite;
     const box = section;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -67,8 +59,8 @@ export default function SkyEvents({ events, head, className }: { events: SkyEven
 
     function fire() {
       timer = 0;
-      if (!visible || document.hidden || !head.current) return;
-      const sky = openSky(box, head.current);
+      if (!visible || document.hidden || !zone.current) return;
+      const sky = openSky(box, zone.current);
       if (!sky) return schedule(between(GAP));
       const kind = kinds[Math.floor(Math.random() * kinds.length)];
       const w = sky.right - sky.left;
@@ -109,7 +101,7 @@ export default function SkyEvents({ events, head, className }: { events: SkyEven
       sprite.removeEventListener("animationend", end);
       delete sprite.dataset.event;
     };
-  }, [key, head]);
+  }, [key, zone]);
 
   return (
     <div ref={rootRef} className={`${css.sky} ${className}`} aria-hidden="true">
