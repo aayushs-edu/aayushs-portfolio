@@ -17,7 +17,8 @@ const BACKGROUND: Scene = "nebula";
 const SKY: Record<Scene, SkyEvent[]> = {
   canopy: [],
   pines: [],
-  nebula: ["twinkle"],
+  // The user had the nebula's star flares removed (2026-12-10): it stands still.
+  nebula: [],
   ringed: ["satellite"],
   asteroids: ["meteor"],
   milkyway: ["meteor", "twinkle"],
